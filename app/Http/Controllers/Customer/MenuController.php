@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Models\ShopSetting;
 use App\Services\CartService;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class MenuController extends Controller
 {
@@ -16,10 +17,9 @@ class MenuController extends Controller
         $ref = $request->query('ref');
         $categories = Category::active()->ordered()->with('activeProducts.activeOptions')->get();
 
-        return view('customer.menu', [
+        return Inertia::render('Customer/Menu', [
             'categories' => $categories,
             'ref' => $ref,
-            'cartCount' => $cartService->count(),
         ]);
     }
 
@@ -27,9 +27,8 @@ class MenuController extends Controller
     {
         $product->load('activeOptions', 'category');
 
-        return view('customer.product-detail', [
+        return Inertia::render('Customer/ProductDetail', [
             'product' => $product,
-            'cartCount' => $cartService->count(),
             'additionalShotPrice' => (float) ShopSetting::get('additional_shot_price', 10),
         ]);
     }

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Coffee Shop')</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/admin.js'])
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
@@ -32,12 +32,8 @@
     <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-cream shadow-sm">
         <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
             <a href="{{ route('menu.index') }}" class="flex items-center gap-2 cursor-pointer">
-                <div class="w-9 h-9 bg-espresso rounded-xl flex items-center justify-center">
-                    <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/>
-                    </svg>
-                </div>
-                <span class="font-bold text-espresso text-lg">Coffee Shop</span>
+                <img src="{{ asset('images/logonavy.png') }}" alt="พลาคาเฟ่" class="w-12 h-12 rounded-xl object-cover">
+                <span class="font-bold text-espresso text-lg">พลาคาเฟ่</span>
             </a>
             <a href="{{ route('cart.show') }}" class="relative cursor-pointer p-2 rounded-xl hover:bg-cream transition-colors duration-200">
                 <svg class="w-6 h-6 text-espresso" fill="none" viewBox="0 0 24 24" stroke="currentColor">

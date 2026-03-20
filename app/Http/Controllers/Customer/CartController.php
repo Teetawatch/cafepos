@@ -7,6 +7,7 @@ use App\Models\DeliveryLocation;
 use App\Models\Product;
 use App\Services\CartService;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class CartController extends Controller
 {
@@ -27,12 +28,11 @@ class CartController extends Controller
             $itemTotals[$cartId] = $this->cartService->getItemTotal($item);
         }
 
-        return view('customer.cart', [
+        return Inertia::render('Customer/Cart', [
             'items' => $items,
             'itemTotals' => $itemTotals,
             'subtotal' => $this->cartService->getSubtotal(),
             'totalCups' => $this->cartService->getTotalCups(),
-            'cartCount' => $this->cartService->count(),
             'deliveryLocations' => $deliveryLocations,
         ]);
     }

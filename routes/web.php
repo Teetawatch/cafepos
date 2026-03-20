@@ -35,6 +35,7 @@ Route::middleware(['check.shop.open', 'expire.orders'])->group(function () {
     Route::post('/orders', [OrderController::class, 'store'])->name('order.store');
     Route::get('/orders/{order}/payment', [PaymentController::class, 'show'])->name('payment.show');
     Route::post('/orders/{order}/expire', [OrderController::class, 'expire'])->name('order.expire');
+    Route::post('/orders/{order}/slip', [PaymentController::class, 'uploadSlip'])->name('payment.uploadSlip');
     Route::get('/orders/{order}/success', [OrderController::class, 'success'])->name('order.success');
     Route::get('/orders/{order}/track', [OrderController::class, 'track'])->name('order.track');
 });

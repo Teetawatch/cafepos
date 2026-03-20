@@ -40,7 +40,7 @@
                         </div>
                         <div class="w-full bg-caramel/80 rounded-t-lg hover:bg-caramel transition-colors duration-200"
                              style="height: {{ ($day->total / $maxSale) * 100 }}%"></div>
-                        <div class="text-[10px] text-warm-gray mt-1 font-display">{{ \Carbon\Carbon::parse($day->date)->format('d') }}</div>
+                        <div class="text-[10px] text-warm-gray mt-1 font-display">{{ \Carbon\Carbon::parse($day->date)->thaiShortDate() }}</div>
                     </div>
                 @endforeach
             </div>

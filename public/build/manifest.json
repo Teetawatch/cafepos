@@ -1,13 +1,32 @@
 {
+  "_bootstrap-DU0cD7CP.js": {
+    "file": "assets/bootstrap-DU0cD7CP.js",
+    "name": "bootstrap"
+  },
   "resources/css/app.css": {
-    "file": "assets/app-DgDGJWKU.css",
+    "file": "assets/app-DmgJpAVt.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
+  "resources/js/admin.js": {
+    "file": "assets/admin-BnJ-zoHN.js",
+    "name": "admin",
+    "src": "resources/js/admin.js",
+    "isEntry": true,
+    "imports": [
+      "_bootstrap-DU0cD7CP.js"
+    ]
+  },
   "resources/js/app.js": {
-    "file": "assets/app-CWNHUZev.js",
+    "file": "assets/app-C2zY6PRo.js",
     "name": "app",
     "src": "resources/js/app.js",
-    "isEntry": true
+    "isEntry": true,
+    "imports": [
+      "_bootstrap-DU0cD7CP.js"
+    ],
+    "css": [
+      "assets/app-BlCzHvrB.css"
+    ]
   }
 }

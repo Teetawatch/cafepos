@@ -18,7 +18,7 @@ class OrderController extends Controller
 
     public function index(Request $request)
     {
-        $query = Order::with('items', 'deliveryLocation');
+        $query = Order::with('items', 'deliveryLocation', 'payment');
 
         if ($request->filled('status')) {
             $query->where('status', $request->status);

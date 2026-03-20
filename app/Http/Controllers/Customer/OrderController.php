@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Services\CartService;
 use App\Services\OrderService;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class OrderController extends Controller
 {
@@ -62,9 +63,8 @@ class OrderController extends Controller
 
         $order->load('items.options', 'deliveryLocation');
 
-        return view('customer.order-success', [
+        return Inertia::render('Customer/OrderSuccess', [
             'order' => $order,
-            'cartCount' => 0,
         ]);
     }
 
@@ -72,9 +72,8 @@ class OrderController extends Controller
     {
         $order->load('items.options', 'deliveryLocation');
 
-        return view('customer.order-track', [
+        return Inertia::render('Customer/OrderTrack', [
             'order' => $order,
-            'cartCount' => 0,
         ]);
     }
 }

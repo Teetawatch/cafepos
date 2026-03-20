@@ -99,6 +99,87 @@
         <p class="text-xs text-warm-gray mt-2">หลังชำระเงินแล้ว กรุณารอการยืนยันจากร้านค้า</p>
     </div>
 
+    {{-- Flash Messages --}}
+    @if(session('success'))
+        <div class="mb-4 p-3 bg-green-50 border border-green-200 rounded-xl text-sm text-green-700 flex items-center gap-2">
+            <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            {{ session('success') }}
+        </div>
+    @endif
+    @if(session('error'))
+        <div class="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700 flex items-center gap-2">
+            <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            {{ session('error') }}
+        </div>
+    @endif
+
+    {{-- Slip Upload --}}
+    <div class="card mb-4" x-data="{
+        preview: null,
+        fileName: null,
+        handleFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            this.fileName = file.name;
+            const reader = new FileReader();
+            reader.onload = (ev) => { this.preview = ev.target.result; };
+            reader.readAsDataURL(file);
+        }
+    }">
+        <h3 class="font-semibold text-espresso mb-1">แนบสลิปการโอนเงิน</h3>
+        <p class="text-xs text-warm-gray mb-4">อัปโหลดสลิปเพื่อยืนยันการชำระเงิน (jpg, png, webp ไม่เกิน 5MB)</p>
+
+        @if($order->payment && $order->payment->slip_image)
+            {{-- Slip already uploaded --}}
+            <div class="flex flex-col items-center gap-3">
+                <div class="relative">
+                    <img src="{{ asset('storage/' . $order->payment->slip_image) }}" alt="สลิปการโอนเงิน" class="w-48 rounded-xl shadow-card border border-cream mx-auto">
+                    <div class="absolute -top-2 -right-2 bg-green-500 text-white rounded-full p-1">
+                        <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                </div>
+                <p class="text-xs text-green-600 font-medium">อัปโหลดสลิปแล้ว รอการยืนยันจากร้านค้า</p>
+                <form action="{{ route('payment.uploadSlip', $order) }}" method="POST" enctype="multipart/form-data" class="w-full">
+                    @csrf
+                    <label class="block w-full cursor-pointer">
+                        <span class="btn-outline btn-sm w-full text-center block">เปลี่ยนสลิป</span>
+                        <input type="file" name="slip" accept="image/*" class="hidden" @change="handleFile($event); $el.closest('form').submit()">
+                    </label>
+                </form>
+            </div>
+        @else
+            {{-- Upload form --}}
+            <form action="{{ route('payment.uploadSlip', $order) }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                @error('slip')
+                    <div class="mb-3 p-2 bg-red-50 border border-red-200 rounded-lg text-xs text-red-600">{{ $message }}</div>
+                @enderror
+                <label class="block cursor-pointer">
+                    <div class="border-2 border-dashed border-cream rounded-xl p-6 text-center hover:border-caramel transition-colors duration-200"
+                         :class="preview ? 'border-caramel' : ''">
+                        <template x-if="!preview">
+                            <div>
+                                <svg class="w-10 h-10 text-warm-gray mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                <p class="text-sm text-warm-gray">แตะเพื่อเลือกรูปสลิป</p>
+                                <p class="text-xs text-warm-gray mt-1" x-text="fileName || ''"></p>
+                            </div>
+                        </template>
+                        <template x-if="preview">
+                            <div>
+                                <img :src="preview" class="w-40 mx-auto rounded-xl shadow-card mb-2">
+                                <p class="text-xs text-warm-gray" x-text="fileName"></p>
+                            </div>
+                        </template>
+                    </div>
+                    <input type="file" name="slip" accept="image/*" class="hidden" @change="handleFile($event)">
+                </label>
+                <button type="submit" class="btn-primary w-full mt-4" :disabled="!preview" :class="!preview ? 'opacity-50 cursor-not-allowed' : ''">
+                    ส่งสลิปยืนยันการชำระเงิน
+                </button>
+            </form>
+        @endif
+    </div>
+
     {{-- Refresh / Check --}}
     <div class="text-center">
         <a href="{{ route('payment.show', $order) }}" class="btn-outline btn-sm inline-flex items-center gap-2">
