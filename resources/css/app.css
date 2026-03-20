@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        font-family: 'Noto Sans Thai', 'DM Sans', sans-serif;
+        background-color: #FDFAF7;
+        color: #1A1A1A;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply bg-espresso text-white px-6 py-3 rounded-xl font-semibold
+               transition-all duration-200 cursor-pointer hover:bg-opacity-90
+               hover:-translate-y-0.5 shadow-btn active:translate-y-0;
+    }
+    .btn-secondary {
+        @apply bg-caramel text-white px-6 py-3 rounded-xl font-semibold
+               transition-all duration-200 cursor-pointer hover:bg-opacity-90
+               hover:-translate-y-0.5 active:translate-y-0;
+    }
+    .btn-outline {
+        @apply border-2 border-espresso text-espresso px-6 py-3 rounded-xl font-semibold
+               transition-all duration-200 cursor-pointer hover:bg-espresso hover:text-white;
+    }
+    .btn-danger {
+        @apply bg-red-500 text-white px-6 py-3 rounded-xl font-semibold
+               transition-all duration-200 cursor-pointer hover:bg-red-600;
+    }
+    .btn-sm {
+        @apply px-4 py-2 text-sm rounded-lg;
+    }
+    .card {
+        @apply bg-white rounded-xl shadow-card p-6 transition-all duration-200;
+    }
+    .card-hover {
+        @apply card cursor-pointer hover:shadow-card-hover hover:-translate-y-1;
+    }
+    .input-field {
+        @apply w-full px-4 py-3 border border-gray-200 rounded-xl text-sm
+               transition-all duration-200 focus:border-caramel focus:ring-2
+               focus:ring-caramel/20 focus:outline-none bg-white;
+    }
+    .badge {
+        @apply inline-flex items-center px-3 py-1 rounded-lg text-xs font-medium;
+    }
+    .badge-pending {
+        @apply badge bg-amber-50 text-amber-600;
+    }
+    .badge-confirmed {
+        @apply badge bg-green-50 text-green-700;
+    }
+    .badge-preparing {
+        @apply badge bg-blue-50 text-blue-700;
+    }
+    .badge-ready {
+        @apply badge bg-espresso text-warm-white;
+    }
+    .badge-completed {
+        @apply badge bg-green-50 text-green-700;
+    }
+    .badge-expired {
+        @apply badge bg-red-50 text-red-600;
+    }
+    .badge-cancelled {
+        @apply badge bg-red-50 text-red-600;
+    }
+}
